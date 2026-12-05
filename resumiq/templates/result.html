@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Results - RESUMIQ{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">{% endblock %}
+{% block body %}
+{% include "_topbar.html" %}
+<main class="wrap page">
+  <h1>Analysis results</h1>
+  <p class="muted">File: {{ filename }} ({{ r.words }} words)</p>
+
+  <div class="res-grid">
+    <section class="card center">
+      <div class="score" style="--p: {{ r.score }}"><b>{{ r.score }}</b><small>out of 100</small></div>
+      <h3>Resume score</h3>
+    </section>
+    <section class="card">
+      <h3>How the score was calculated</h3>
+      <table class="tbl">
+        {% for name, pts, mx, why in r.parts %}
+        <tr><td><strong>{{ name }}</strong><br><span class="muted">{{ why }}</span></td><td class="pts">{{ pts }} / {{ mx }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+
+  <section class="card block">
+    <h3>Sections found</h3>
+    <div class="chips">{% for s, ok in r.sections.items() %}<span class="chip {{ 'on' if ok else 'off' }}">{{ s|capitalize }}: {{ 'found' if ok else 'missing' }}</span>{% endfor %}</div>
+  </section>
+
+  <section class="card block">
+    <h3>Skills found</h3>
+    {% if r.skills %}<div class="chips">{% for s in r.skills %}<span class="chip on">{{ s }}</span>{% endfor %}</div>
+    {% else %}<p class="muted">No skills from our keyword list were found.</p>{% endif %}
+  </section>
+
+  {% if r.match %}
+  <section class="card block">
+    <h3>Job description match</h3>
+    {% if r.match.percent is none %}
+      <p class="muted">No known skills were found in the job description, so a match percentage cannot be calculated.</p>
+    {% else %}
+      <p><strong>{{ r.match.percent }}%</strong> of the {{ r.match.total }} skills in the job post appear in your resume.</p>
+      <div class="chips">{% for s in r.match.matched %}<span class="chip on">{{ s }}</span>{% endfor %}{% for s in r.match.missing %}<span class="chip off">{{ s }} (missing)</span>{% endfor %}</div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="card block">
+    <h3>Improvement tips</h3>
+    {% if r.tips %}<ul class="tips">{% for t in r.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">No issues found by our checks.</p>{% endif %}
+  </section>
+  <a href="{{ url_for('analyze') }}" class="btn btn-primary">Analyse another resume</a>
+</main>
+{% endblock %}

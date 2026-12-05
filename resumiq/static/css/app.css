@@ -1,0 +1,28 @@
+/* app.css - upload and result pages */
+.page{padding-block:3rem 5rem;display:grid;gap:1.2rem;justify-items:start}
+.page h1{font-size:clamp(2rem,4vw,2.8rem)}
+.form{display:grid;gap:1rem;width:100%;max-width:720px}
+.drop{display:grid;gap:.3rem;place-items:center;text-align:center;padding:2.2rem 1rem;border:2px dashed var(--champagne);border-radius:var(--r-md);cursor:pointer;transition:background .25s}
+.drop:hover,.drop.has{background:var(--sand)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:2px solid var(--caramel);outline-offset:3px}
+textarea{width:100%;padding:.9rem;border:1px solid var(--champagne);border-radius:var(--r-sm);background:var(--cream);color:var(--cocoa);font:inherit;resize:vertical}
+.alert{width:100%;max-width:720px;padding:.9rem 1.1rem;border-radius:var(--r-sm);background:var(--sand);border-left:4px solid var(--mocha);color:var(--cocoa)}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(73,51,38,.55);backdrop-filter:blur(6px);padding:1rem}
+.overlay[hidden],.alert[hidden]{display:none}
+.stages-box.one{grid-template-columns:1fr;width:min(460px,100%);padding:2.2rem}
+.res-grid{display:grid;grid-template-columns:260px 1fr;gap:1.2rem;width:100%}
+.block{width:100%}.block h3{margin-bottom:.8rem}
+.center{display:grid;place-items:center;gap:1rem;text-align:center}
+.score{width:160px;height:160px;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(closest-side,var(--surface) 80%,transparent 82%),conic-gradient(var(--caramel) calc(var(--p)*1%),var(--sand) 0)}
+.score b{font:800 2.6rem var(--font-head)}.score small{font-size:.75rem;color:var(--mocha)}
+.tbl{width:100%;border-collapse:collapse;margin-top:.6rem}
+.tbl td{padding:.7rem 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl .pts{text-align:right;white-space:nowrap;font:700 1rem var(--font-head)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.3rem .85rem;border-radius:999px;font-size:.88rem}
+.chip.on{background:var(--cocoa);color:var(--cream)}
+.chip.off{background:var(--sand);color:var(--mocha)}
+.tips{padding-left:1.2rem;display:grid;gap:.5rem}
+@media (max-width:760px){.res-grid{grid-template-columns:1fr}}

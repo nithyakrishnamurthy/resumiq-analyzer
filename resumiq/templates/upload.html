@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Analyse resume - RESUMIQ{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">{% endblock %}
+{% block body %}
+{% include "_topbar.html" %}
+<main class="wrap page">
+  <h1>Analyse your resume</h1>
+  <p class="muted">Upload a PDF or DOCX file. Adding a job description is optional.</p>
+  {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+  <div class="alert" id="clientError" role="alert" hidden></div>
+  <form id="analyzeForm" class="card form" method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
+    <label class="drop" for="resume">
+      <strong id="fileName">Choose a resume file</strong>
+      <span class="muted">PDF or DOCX, up to 5 MB</span>
+      <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+    </label>
+    <label for="jd"><strong>Job description</strong> <span class="muted">(optional)</span></label>
+    <textarea id="jd" name="job_description" rows="7" placeholder="Paste the job post here to see your match percentage"></textarea>
+    <button type="submit" class="btn btn-primary" id="analyzeBtn">Analyse resume</button>
+  </form>
+</main>
+
+<div class="overlay" id="overlay" hidden><div class="stages-box one">
+  <h2>Analysing your resume</h2>
+  <ul class="stage-list" id="stageList">
+    <li>Reading resume</li><li>Extracting information</li><li>Identifying skills</li><li>Checking keywords</li><li>Preparing results</li>
+  </ul>
+</div></div>
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+{% endblock %}

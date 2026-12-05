@@ -1,0 +1,45 @@
+/* design-system.css - colours, fonts, spacing and reusable components.
+   Every page loads this file. Change a value here and the whole site updates. */
+:root{
+  --cream:#F5EBDD; --sand:#E6D4BD; --champagne:#C6A789;
+  --caramel:#A77B5A; --mocha:#79543B; --cocoa:#493326;
+
+  --bg:var(--cream); --surface:#F9F1E5; --text:var(--cocoa); --muted:var(--mocha);
+  --line:rgba(73,51,38,.14);
+
+  --font-head:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+
+  --r-sm:10px; --r-md:16px; --r-lg:28px;
+  --shadow-sm:0 2px 8px rgba(73,51,38,.08);
+  --shadow-md:0 12px 32px rgba(73,51,38,.12);
+  --shadow-lg:0 30px 70px rgba(73,51,38,.18);
+  --ease:cubic-bezier(.22,.8,.3,1);
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-head);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem)} h2{font-size:clamp(1.8rem,3.4vw,2.6rem)} h3{font-size:1.15rem}
+p{max-width:62ch}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;
+  font:600 .95rem var(--font-head);border:1.5px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cocoa);color:var(--cream);box-shadow:var(--shadow-md)}
+.btn-primary:hover{background:var(--mocha)}
+.btn-ghost{border-color:var(--champagne);color:var(--cocoa);background:transparent}
+.btn-ghost:hover{background:var(--sand)}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:1.6rem;box-shadow:var(--shadow-sm);transition:box-shadow .3s var(--ease)}
+.card:hover{box-shadow:var(--shadow-md)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
